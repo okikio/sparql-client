@@ -98,6 +98,8 @@ async function fixture(
       version: '0.1.0',
       exports: './mod.js',
       nodeModulesDir: 'manual',
+      // A fixture subprocess must not write a lockfile into the prepared Git snapshot.
+      lock: false,
       tasks: {
         'release:upload': `${child} upload`,
         'release:npm': 'npm publish',
