@@ -4,15 +4,15 @@ Use these TypeScript packages to read RDF data, build and send SPARQL queries, g
 
 RDF describes facts as a subject, predicate, and object. A quad also identifies the graph that contains the fact. SPARQL is the query language used to select or change RDF data.
 
-| What you need to do | Start here |
-| --- | --- |
-| Create RDF terms or match facts in memory | `@okikio/rdf` |
-| Parse or write RDF syntax | A format subpath such as `@okikio/rdf/turtle` or `@okikio/rdf/nquads` |
-| Build a query | `@okikio/sparql` |
-| Send a query to a server | `@okikio/sparql/http` |
-| Query through an engine your application owns | `@okikio/oxigraph` or `@okikio/comunica` |
-| Generate TypeScript vocabulary definitions | `@okikio/vocab` |
-| Persist a dataset through a supplied filesystem | `@okikio/triplestore` |
+| What you need to do                             | Start here                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------------- |
+| Create RDF terms or match facts in memory       | `@okikio/rdf`                                                         |
+| Parse or write RDF syntax                       | A format subpath such as `@okikio/rdf/turtle` or `@okikio/rdf/nquads` |
+| Build a query                                   | `@okikio/sparql`                                                      |
+| Send a query to a server                        | `@okikio/sparql/http`                                                 |
+| Query through an engine your application owns   | `@okikio/oxigraph` or `@okikio/comunica`                              |
+| Generate TypeScript vocabulary definitions      | `@okikio/vocab`                                                       |
+| Persist a dataset through a supplied filesystem | `@okikio/triplestore`                                                 |
 
 The packages target Deno, Node.js, Bun, browsers, and Workers where the selected capability is available. Importing a package does not open files, start a query engine, initialize WebAssembly, send a network request, or configure global state. Your application starts that work explicitly.
 

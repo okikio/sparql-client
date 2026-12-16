@@ -71,27 +71,6 @@
       ]
     }
   },
-  "imports": {
-    "@std/expect": "jsr:@std/expect@1.0.20",
-    "mitata": "npm:mitata@1.0.34",
-    "@standard-schema/spec": "jsr:@standard-schema/spec@1.1.0",
-    "fast-check": "npm:fast-check@4.9.0",
-    "n3": "npm:n3@2.1.1",
-    "testcontainers": "npm:testcontainers@12.0.4",
-    "oxigraph": "npm:oxigraph@0.5.9",
-    "@comunica/query-sparql-rdfjs": "npm:@comunica/query-sparql-rdfjs@5.3.0",
-    "@traqula/parser-sparql-1-2": "npm:@traqula/parser-sparql-1-2@1.2.0",
-    "@testcontainers/toxiproxy": "npm:@testcontainers/toxiproxy@12.0.4",
-    "@std/path": "jsr:@std/path@1.1.2",
-    "jsonld": "npm:jsonld@9.0.0",
-    "rdf-canonize": "npm:rdf-canonize@^5.0.0",
-    "rdfxml-streaming-parser": "npm:rdfxml-streaming-parser@^3",
-    "rdfa-streaming-parser": "npm:rdfa-streaming-parser@^3",
-    "microdata-rdf-streaming-parser": "npm:microdata-rdf-streaming-parser@^3",
-    "@playwright/test": "npm:@playwright/test@1.62.1",
-    "vite": "npm:vite@8.2.1",
-    "typescript": "npm:typescript@5.9.3"
-  },
   "allowScripts": {
     "allow": [],
     "deny": [

@@ -1,15 +1,10 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@standard-schema/spec@1.1.0": "1.1.0",
-    "jsr:@std/assert@^1.0.19": "1.0.19",
-    "jsr:@std/expect@1.0.20": "1.0.20",
-    "jsr:@std/internal@^1.0.10": "1.0.14",
-    "jsr:@std/internal@^1.0.12": "1.0.14",
-    "jsr:@std/internal@^1.0.14": "1.0.14",
-    "jsr:@std/path@1.1.2": "1.1.2",
-    "jsr:@std/path@^1.1.6": "1.1.6",
     "npm:@comunica/query-sparql-rdfjs@5.3.0": "5.3.0",
+    "npm:@jsr/standard-schema__spec@1.1.0": "1.1.0",
+    "npm:@jsr/std__expect@1.0.20": "1.0.20",
+    "npm:@jsr/std__path@1.1.2": "1.1.2",
     "npm:@playwright/test@1.62.1": "1.62.1",
     "npm:@testcontainers/toxiproxy@12.0.4": "12.0.4",
     "npm:@traqula/parser-sparql-1-2@1.2.0": "1.2.0",
@@ -26,40 +21,6 @@
     "npm:testcontainers@12.0.4": "12.0.4",
     "npm:typescript@5.9.3": "5.9.3",
     "npm:vite@8.2.1": "8.2.1"
-  },
-  "jsr": {
-    "@standard-schema/spec@1.1.0": {
-      "integrity": "2ccd54513cd9c960bd155ab569b1a901bc99c6f9ad29559d3f38a28c91c1822d"
-    },
-    "@std/assert@1.0.19": {
-      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
-      "dependencies": [
-        "jsr:@std/internal@^1.0.12"
-      ]
-    },
-    "@std/expect@1.0.20": {
-      "integrity": "ffc4f3c33f732417e3e9acf3d995818c89984313c37d933b9ebbb4571d2887e9",
-      "dependencies": [
-        "jsr:@std/assert",
-        "jsr:@std/internal@^1.0.14",
-        "jsr:@std/path@^1.1.6"
-      ]
-    },
-    "@std/internal@1.0.14": {
-      "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
-    },
-    "@std/path@1.1.2": {
-      "integrity": "c0b13b97dfe06546d5e16bf3966b1cadf92e1cc83e56ba5476ad8b498d9e3038",
-      "dependencies": [
-        "jsr:@std/internal@^1.0.10"
-      ]
-    },
-    "@std/path@1.1.6": {
-      "integrity": "c68485c2a4dfbb5ae3cc74fae4e8c4e5d874cf8a8ed12927917235c758b46cbe",
-      "dependencies": [
-        "jsr:@std/internal@^1.0.14"
-      ]
-    }
   },
   "npm": {
     "@balena/dockerignore@1.0.2": {
@@ -3054,6 +3015,44 @@
     "@js-sdsl/ordered-map@4.4.2": {
       "integrity": "sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw=="
     },
+    "@jsr/standard-schema__spec@1.1.0": {
+      "integrity": "sha512-mWncLgOE1ZVd/xXG+SPmmDmYPQ9Q3OcIbkCn/3oPpp4WOw3RpbHWdxk/jiG8m4Bd9utE2b1yyfynSStpuhdXew==",
+      "tarball": "https://npm.jsr.io/~/11/@jsr/standard-schema__spec/1.1.0.tgz"
+    },
+    "@jsr/std__assert@1.0.19": {
+      "integrity": "sha512-pEj6RPkGbqlgRmyKwATp4cUs6+ijxtdrv3bq8v1d2I2CEcMEyPaO8cVKro61wGRDH4cNg8Zx6haztvK/9m7gkA==",
+      "dependencies": [
+        "@jsr/std__internal"
+      ],
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__assert/1.0.19.tgz"
+    },
+    "@jsr/std__expect@1.0.20": {
+      "integrity": "sha512-AkDNshk9qIKP7OzRcSZ9qb4txPJVOxd2mDWl0XtU19eZecIzcNrxrG9gnz1j5t+U+vm6AEHkjMdwnvIfFQsJ7g==",
+      "dependencies": [
+        "@jsr/std__assert",
+        "@jsr/std__internal",
+        "@jsr/std__path@1.1.6"
+      ],
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__expect/1.0.20.tgz"
+    },
+    "@jsr/std__internal@1.0.14": {
+      "integrity": "sha512-JT8b/t40WcR9q0GDwRZUooY7aXeXnFal8iidE/5TckdAFtvpVAsaJ71/Xgf1SfoChs41s6CZkuCYM8toaNgdvA==",
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__internal/1.0.14.tgz"
+    },
+    "@jsr/std__path@1.1.2": {
+      "integrity": "sha512-5hkOR1s5M7am02Bn9KS+SNMNwUSivz7t7/w2HBhFIfO7Eh8+mWilaZ+1tdanV9aaSHr4c99Zo4Da+cCSuzUOdA==",
+      "dependencies": [
+        "@jsr/std__internal"
+      ],
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__path/1.1.2.tgz"
+    },
+    "@jsr/std__path@1.1.6": {
+      "integrity": "sha512-H1Cmg6z8jFyIsQbVV+vZB4eOx4k6Qg8lyUM6l7nZysj5MZumg89kb0M1bsPBTGQis3fw6mJFkJELo5+AK6oCFA==",
+      "dependencies": [
+        "@jsr/std__internal"
+      ],
+      "tarball": "https://npm.jsr.io/~/11/@jsr/std__path/1.1.6.tgz"
+    },
     "@kwsites/file-exists@1.1.1": {
       "integrity": "sha512-m9/5YGR18lIwxSFDwfE3oA7bWuq9kdau6ugN4H2rJeyhFQZcG9AgSHkQtSD15a8WvTgfz9aikZMrKPHvbpqFiw==",
       "dependencies": [
@@ -4982,30 +4981,28 @@
     }
   },
   "workspace": {
-    "dependencies": [
-      "jsr:@standard-schema/spec@1.1.0",
-      "jsr:@std/expect@1.0.20",
-      "jsr:@std/path@1.1.2",
-      "npm:@comunica/query-sparql-rdfjs@5.3.0",
-      "npm:@playwright/test@1.62.1",
-      "npm:@testcontainers/toxiproxy@12.0.4",
-      "npm:@traqula/parser-sparql-1-2@1.2.0",
-      "npm:fast-check@4.9.0",
-      "npm:jsonld@9.0.0",
-      "npm:microdata-rdf-streaming-parser@3",
-      "npm:mitata@1.0.34",
-      "npm:n3@2.1.1",
-      "npm:oxigraph@0.5.9",
-      "npm:rdf-canonize@5",
-      "npm:rdfa-streaming-parser@3",
-      "npm:rdfxml-streaming-parser@3",
-      "npm:testcontainers@12.0.4",
-      "npm:typescript@5.9.3",
-      "npm:vite@8.2.1"
-    ],
     "packageJson": {
       "dependencies": [
-        "npm:@varlock/bumpy@1.18.1"
+        "npm:@comunica/query-sparql-rdfjs@5.3.0",
+        "npm:@jsr/standard-schema__spec@1.1.0",
+        "npm:@jsr/std__expect@1.0.20",
+        "npm:@jsr/std__path@1.1.2",
+        "npm:@playwright/test@1.62.1",
+        "npm:@testcontainers/toxiproxy@12.0.4",
+        "npm:@traqula/parser-sparql-1-2@1.2.0",
+        "npm:@varlock/bumpy@1.18.1",
+        "npm:fast-check@4.9.0",
+        "npm:jsonld@9.0.0",
+        "npm:microdata-rdf-streaming-parser@3",
+        "npm:mitata@1.0.34",
+        "npm:n3@2.1.1",
+        "npm:oxigraph@0.5.9",
+        "npm:rdf-canonize@5",
+        "npm:rdfa-streaming-parser@3",
+        "npm:rdfxml-streaming-parser@3",
+        "npm:testcontainers@12.0.4",
+        "npm:typescript@5.9.3",
+        "npm:vite@8.2.1"
       ]
     }
   }
