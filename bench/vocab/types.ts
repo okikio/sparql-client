@@ -2,6 +2,7 @@
 
 import { dirname, join } from 'node:path'
 import { arch, cpus, platform, release, totalmem } from 'node:os'
+import ts from 'typescript'
 
 import { collect } from '../../.mise/tasks/bench-command.ts'
 
@@ -53,6 +54,8 @@ export { createSchema, type IdReferenceType, type ValueType, type NodeType, type
 `
 
 const selected = selectCases(Deno.args)
+const compilerEntry = ts.sys.getExecutingFilePath()
+const compilerBin = join(dirname(compilerEntry), '..', 'bin', 'tsc')
 /** Compiler evidence has its own snapshot; it is distinct from native Mitata measurements. */
 const outputDirectory = Deno.env.get('BENCH_TYPES_REPORT') ??
   `.tmp/reports/types/${new Date().toISOString().replaceAll(':', '-')}`
@@ -93,11 +96,12 @@ try {
     '--no-config',
     '--no-lock',
     '--node-modules-dir=none',
+    '--unstable-detect-cjs',
     '--cached-only',
     '--quiet',
     '--allow-read',
     '--allow-env',
-    'npm:typescript@5.9.3/bin/tsc',
+    compilerBin,
     '--version',
   ])
   await Deno.writeFile(`${outputDirectory}/compiler-version.stdout`, version.stdout)
@@ -207,39 +211,15 @@ async function hashes(paths: readonly string[]): Promise<Readonly<Record<string,
   }
   return result
 }
-/** Resolve the actual cached compiler outside timing, isolated from ancestor config/lock/node_modules. */
+/** Record the installed compiler inputs before timing isolated fixture processes. */
 async function compilerFiles(): Promise<readonly string[]> {
-  const output = await collect(Deno.execPath(), [
-    'eval',
-    '--no-config',
-    '--no-lock',
-    '--node-modules-dir=none',
-    '--cached-only',
-    'const module=await import("npm:typescript@5.9.3"); const ts=module.default??module; console.log(JSON.stringify({version:ts.version,entry:ts.sys.getExecutingFilePath()}))',
-  ])
-  await Deno.writeFile(`${outputDirectory}/compiler-location.stdout`, output.stdout)
-  await Deno.writeFile(`${outputDirectory}/compiler-location.stderr`, output.stderr)
-  if (!output.success) {
-    throw new Error(
-      `Unable to resolve the isolated cached TypeScript compiler (exit ${
-        output.code ?? 'unreported'
-      }).`,
-      { cause: output.error },
-    )
-  }
-  const located: { version?: unknown; entry?: unknown } = JSON.parse(
-    new TextDecoder().decode(output.stdout),
-  )
-  if (located.version !== '5.9.3' || typeof located.entry !== 'string') {
-    throw new Error('Unexpected compiler location/version.')
-  }
-  const library = dirname(located.entry)
+  const library = dirname(compilerEntry)
   const files = [
     join(library, '..', 'package.json'),
-    join(library, '..', 'bin', 'tsc'),
+    compilerBin,
     join(library, 'tsc.js'),
     join(library, '_tsc.js'),
-    located.entry,
+    compilerEntry,
   ]
   for await (const entry of Deno.readDir(library)) {
     if (entry.isFile && entry.name.endsWith('.d.ts')) files.push(join(library, entry.name))
@@ -284,11 +264,12 @@ async function measure(value: CaseType): Promise<ResultType> {
       '--no-config',
       '--no-lock',
       '--node-modules-dir=none',
+      '--unstable-detect-cjs',
       '--cached-only',
       '--quiet',
       '--allow-read',
       '--allow-env',
-      'npm:typescript@5.9.3/bin/tsc',
+      compilerBin,
       '--noEmit',
       '--strict',
       '--exactOptionalPropertyTypes',
